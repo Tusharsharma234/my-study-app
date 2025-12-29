@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>my study app – AI Study Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main">
+    <h1>📘 my study app</h1>
+    <p class="subtitle">AI-powered study assistant</p>
+
+    <!-- QUESTION FORM -->
+    <form method="POST">
+        <input type="text" name="question" placeholder="Ask your question" required autofocus>
+        <button type="submit" onclick="showLoading()">Ask</button>
+    </form>
+
+    <p id="loading" style="display:none;">🤖 AI is thinking...</p>
+
+    {% if answer %}
+        <!-- ANSWER BOX -->
+        <div class="answer-box">
+            {{ answer }}
+        </div>
+
+        <!-- COPY ANSWER -->
+        <button onclick="copyAnswer()">📋 Copy Answer</button>
+
+        <!-- FEEDBACK -->
+        <p class="helpful">Was this answer helpful?</p>
+
+        <div class="feedback">
+            <button>👍</button>
+            <button>👎</button>
+
+            <select>
+                <option>⭐⭐⭐⭐⭐</option>
+                <option>⭐⭐⭐⭐</option>
+                <option>⭐⭐⭐</option>
+                <option>⭐⭐</option>
+                <option>⭐</option>
+            </select>
+
+            <button class="submit">Submit Feedback</button>
+        </div>
+
+        <p class="saved">✔ Feedback saved!</p>
+    {% endif %}
+
+    {% if history %}
+        <div class="history">
+            <h3>Recent Questions</h3>
+            <ul>
+                {% for q in history %}
+                    <li>{{ q }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- CLEAR CHAT -->
+    <form method="GET">
+        <button class="clear">Clear Chat</button>
+    </form>
+</div>
+
+<script>
+function copyAnswer() {
+    const text = document.querySelector(".answer-box").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Answer copied!");
+}
+
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
